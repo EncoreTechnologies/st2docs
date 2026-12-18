@@ -53,7 +53,8 @@ Install Dependencies
 
 .. include:: __mongodb_note.rst
 
-Install MongoDB, RabbitMQ, and Redis:
+Install MongoDB, RabbitMQ, Redis, and the PostgreSQL client library (``libpq``, used only by the
+optional :ref:`PostgreSQL database backend <ref-postgresql-config>`):
 
 .. code-block:: bash
 
@@ -73,7 +74,7 @@ Install MongoDB, RabbitMQ, and Redis:
   curl -sL https://packagecloud.io/install/repositories/rabbitmq/rabbitmq-server/script.rpm.sh | sudo bash
   sudo yum makecache -y --disablerepo='*' --enablerepo='rabbitmq_rabbitmq-server'
 
-  sudo yum -y install crudini erlang-* rabbitmq-server redis mongodb-org
+  sudo yum -y install crudini erlang-* rabbitmq-server redis mongodb-org libpq
 
   sudo systemctl enable mongod rabbitmq-server redis
   sudo systemctl start mongod rabbitmq-server redis

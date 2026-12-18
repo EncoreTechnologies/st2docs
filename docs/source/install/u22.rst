@@ -21,7 +21,8 @@ Minimal Installation
 Install Dependencies
 ~~~~~~~~~~~~~~~~~~~~
 
-Install MongoDB, RabbitMQ, and Redis:
+Install MongoDB, RabbitMQ, Redis, and the PostgreSQL client library (``libpq5``, used only by the
+optional :ref:`PostgreSQL database backend <ref-postgresql-config>`):
 
 .. note::
 
@@ -52,7 +53,7 @@ Install MongoDB, RabbitMQ, and Redis:
   echo "deb https://packages.redis.io/deb ${OS_CODENAME} main" | sudo tee /etc/apt/sources.list.d/redis.list
 
   sudo apt-get update
-  sudo apt-get install -y crudini mongodb-org rabbitmq-server redis-server
+  sudo apt-get install -y crudini mongodb-org rabbitmq-server redis-server libpq5
 
 If necessary, enable and start third party service MongoDB/RabbitMQ/Redis.
 
