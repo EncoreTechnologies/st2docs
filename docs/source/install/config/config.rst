@@ -121,6 +121,46 @@ In :github_st2:`/etc/st2/st2.conf <conf/st2.prod.conf>` include the following se
     usually contain large textual result which compresses very well and can result in substantial
     reduction in network traffic.
 
+.. _ref-postgresql-config:
+
+Configure PostgreSQL
+--------------------
+
+|st2| uses MongoDB by default and can use PostgreSQL instead. PostgreSQL 18 is the tested version.
+The PostgreSQL client library (``libpq`` on RHEL/RockyLinux, ``libpq5`` on Ubuntu) must be
+installed on every |st2| host. The installer script sets all of this up when run with
+``--postgresql``.
+
+Create a login and a database with C collation:
+
+.. code-block:: bash
+
+    sudo -u postgres psql <<EOF
+    CREATE ROLE stackstorm LOGIN PASSWORD '<password>';
+    CREATE DATABASE st2 OWNER stackstorm TEMPLATE template0 LC_COLLATE 'C' LC_CTYPE 'C' ENCODING 'UTF8';
+    EOF
+
+PostgreSQL must accept password logins from the |st2| hosts (``pg_hba.conf``). |st2| creates its
+tables on start.
+
+In :github_st2:`/etc/st2/st2.conf <conf/st2.prod.conf>` include the following section:
+
+.. code-block:: ini
+
+    [database]
+    backend = postgresql
+    host = <PostgreSQL host>
+    port = 5432
+    db_name = st2
+    username = <username for db login>
+    password = <password for db login>
+
+* ``port`` must be set, the default (27017) is MongoDB's.
+* Only the default RBAC backend (``noop``) is supported with PostgreSQL. |st2| doesn't start with
+  another ``[rbac] backend``.
+* Switching an existing installation to PostgreSQL starts with an empty database. Data in MongoDB
+  isn't copied.
+
 Configure RabbitMQ
 ------------------
 

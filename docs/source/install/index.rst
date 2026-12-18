@@ -62,6 +62,9 @@ This is an opinionated installation of |st2|. It will download and install all c
 the :doc:`single host reference deployment <./overview>`. It assumes that you have a clean, basic
 installation of Ubuntu or RHEL/RockyLinux/CentOS.
 
+To use PostgreSQL instead of MongoDB as the database, add ``--postgresql``. See
+:ref:`ref-postgresql-config`.
+
 If you are trying to install |st2| on a server with other applications, or local customisations,
 you may run into problems. In that case, you should use one of the manual installation methods.
 
